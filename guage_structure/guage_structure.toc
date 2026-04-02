@@ -1,0 +1,25 @@
+\contentsline {section}{\numberline {1}Introduction}{3}{section.1}%
+\contentsline {section}{\numberline {2}The Fold Cycle and Its Irreducible Structure}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}The Three Fold States}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}The Fold Rate Matrix}{4}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}The Antisymmetric Generator}{4}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}The No-Escape Theorem}{4}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Z\textsubscript {3} Symmetry and the Uniqueness of $\mathfrak {su}(3)$}{5}{subsection.2.5}%
+\contentsline {section}{\numberline {3}The Standard Model Gauge Group from Fold Cycles}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Three Forces from Three Cycle Complexities}{6}{subsection.3.1}%
+\contentsline {paragraph}{1-state cycle ($\mathrm {U}(1)$).}{6}{section*.2}%
+\contentsline {paragraph}{2-state cycle ($\mathrm {SU}(2)$).}{7}{section*.3}%
+\contentsline {paragraph}{3-state cycle ($\mathrm {SU}(3)$).}{7}{section*.4}%
+\contentsline {subsection}{\numberline {3.2}Why No Fourth Force}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Complexification and the Classical-Quantum Transition}{7}{subsection.3.3}%
+\contentsline {section}{\numberline {4}Numerical Results}{8}{section.4}%
+\contentsline {subsection}{\numberline {4.1}SU(3) Commutation Relations}{8}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Global Generator Test}{8}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Color Neutrality as Global Attractor}{8}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Big Five Under Soft Reset}{9}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Discussion}{10}{section.5}%
+\contentsline {subsection}{\numberline {5.1}What This Work Claims}{10}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}What This Work Does Not Claim}{10}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Relation to Existing Frameworks}{10}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Open Problems}{11}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Conclusion}{11}{section.6}%

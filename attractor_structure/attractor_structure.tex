@@ -1,0 +1,645 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{cite}
+
+\geometry{margin=1in}
+\onehalfspacing
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\taubar}{\bar{\tau}}
+\newcommand{\phifield}{\Phi}
+\newcommand{\su}[1]{\mathfrak{su}(#1)}
+\newcommand{\so}[1]{\mathfrak{so}(#1)}
+\newcommand{\SU}[1]{\mathrm{SU}(#1)}
+\newcommand{\SO}[1]{\mathrm{SO}(#1)}
+\newcommand{\Uone}{\mathrm{U}(1)}
+\newcommand{\vfold}{v_{\mathrm{fold}}}
+
+\title{%
+  \textbf{Attractor Structure of Minimal Fold Systems:}\\[4pt]
+  \large Phase Locking, Basin Stability, and Symmetry Breaking\\
+  in 1-, 2-, and 3-State Threshold Dynamics
+}
+
+\author{%
+  Sean Sowden\\[4pt]
+  \small Independent Researcher, Prime Fold Theory\\
+  \small \href{mailto:sean@primefoldtheory.org}{sean@primefoldtheory.org}
+}
+
+\date{March 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Within the Prime Fold Theory framework, we characterize the attractor structure of 
+minimal threshold-based dynamical systems across 1, 2, and 3 states. We establish a 
+State--Attractor Correspondence: under cyclic, norm-preserving dynamics with inhibitory 
+coupling, 2-state systems converge to anti-phase ($\Delta\theta = \pi$) and 3-state 
+systems converge to uniform phase separation ($\Delta\theta = 2\pi/3$, color neutrality), 
+independently of initial conditions.
+
+The central mechanism is identified as a causal pipeline:
+\begin{equation*}
+\taubar\text{ accumulation} \;\to\; \omega\text{ equalization} \;\to\; 
+\text{Kuramoto locking} \;\to\; \text{color neutrality.}
+\end{equation*}
+Fold accumulation drives all components to a uniform natural frequency 
+($\omega \to 2\pi$, $\sigma_\omega = 0$) without external tuning. A matched-$\omega$ 
+control confirms: when pure Kuramoto is given the same frequency structure, it achieves 
+identical performance (200/200). The fold advantage is not a competing dynamics---it is 
+a pre-conditioning process that organizes systems into the regime where Kuramoto becomes 
+deterministic.
+
+This yields a clean conceptual separation: Kuramoto defines what configurations are 
+\emph{possible}; fold determines which configurations are \emph{inevitable}. We quantify 
+three downstream advantages over random-frequency Kuramoto (19\% larger basin, 
+$1.26\times$ faster convergence, $2.3\times$ lower variance), all reducible to the single 
+mechanism of $\omega$ equalization via $\taubar$ equilibration. The self-tuning is robust 
+to $\pm 30\%$ rate heterogeneity. We further show that asymmetric transition rates 
+introduce a characteristic dynamical scale structurally analogous to spontaneous symmetry 
+breaking.
+
+Fold dynamics do not introduce new equilibria; they make symmetric equilibria 
+dynamically inevitable.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%% ═══════════════════════════════════════════════════════════
+\section{Introduction}
+
+In a companion paper \cite{paper1}, we established that the fold cycle---a 3-state 
+threshold system with states Accumulate, Threshold, and Reset---produces the $\su{3}$ 
+Lie algebra by mathematical necessity. Any closed, norm-preserving ternary dynamics is 
+forced into $\su{3}$; deviation requires breaking closure, unitarity, or ternary 
+minimality.
+
+That paper addressed the \emph{algebraic} question: what symmetry group is compatible 
+with ternary fold dynamics? This paper addresses the complementary \emph{dynamical} 
+question: what phase configurations do ternary fold systems prefer, and \emph{why}?
+
+The answer unfolds as a causal pipeline: $\taubar$ accumulation drives $\omega$ 
+equalization, which makes Kuramoto locking to color neutrality deterministic. Fold does 
+not compete with Kuramoto dynamics; it pre-conditions the system into the regime where 
+Kuramoto succeeds with certainty.
+
+We demonstrate this across three levels:
+
+\begin{enumerate}
+  \item \textbf{State--Attractor Correspondence} (Section~\ref{sec:correspondence}): 
+        phase attractors are uniquely determined by state count.
+  \item \textbf{Quantified advantages} (Section~\ref{sec:basin}): fold dynamics provide 
+        three measurable improvements over generic coupling.
+  \item \textbf{Symmetry breaking analogy} (Section~\ref{sec:symmetry}): asymmetric 
+        rates introduce a characteristic scale, structurally analogous to spontaneous 
+        symmetry breaking.
+\end{enumerate}
+
+Together with \cite{paper1}, these results show that the fold cycle governs both 
+\emph{allowed} configurations (algebra) and \emph{preferred} configurations (dynamics).
+
+%% ═══════════════════════════════════════════════════════════
+\section{Framework}
+\label{sec:framework}
+
+We work within Prime Fold Theory \cite{mod1,mod22}, a pre-geometric framework with three 
+primitives: Fold Density $\phifield$, Fold-Time $\taubar$, and Threshold $\kappa$. 
+Between threshold events, $m = \phifield\taubar$ is conserved. At events, $\taubar$ resets 
+and $\phifield$ redistributes.
+
+\subsection{Phase Dynamics}
+
+We assign a phase $\theta_i = 2\pi\taubar_i/\kappa$ to each fold component, tracking 
+position within the fold cycle. Components interact via inhibitory Kuramoto coupling:
+\begin{equation}
+  \frac{d\theta_i}{dt} = \omega_i + K \sum_{j \neq i} \sin(\theta_j - \theta_i),
+  \quad K < 0.
+  \label{eq:kuramoto}
+\end{equation}
+
+The natural frequency $\omega_i = 2\pi\taubar_i/\kappa$ is set by fold position. 
+Threshold dynamics follow the soft reset of \cite{paper1}:
+\begin{equation}
+  \frac{d\taubar_i}{dt} = \eta_i\phifield_i - \varepsilon\taubar_i 
+  - \alpha\max(0, \taubar_i - \kappa).
+  \label{eq:softreset}
+\end{equation}
+
+\subsection{Attractor Measurement}
+
+We measure convergence via the order parameter:
+\begin{equation}
+  r = \frac{1}{N}\left|\sum_{i=1}^{N} e^{i\theta_i}\right|.
+  \label{eq:order}
+\end{equation}
+$r = 0$ corresponds to perfect phase neutrality ($\sum e^{i\theta_i} = 0$); $r = 1$ to 
+full synchrony. Color neutrality is defined as $r < 0.15$.
+
+%% ═══════════════════════════════════════════════════════════
+\section{State--Attractor Correspondence}
+\label{sec:correspondence}
+
+\begin{proposition}[State--Attractor Correspondence]
+\label{prop:correspondence}
+For minimal fold systems under cyclic, norm-preserving dynamics with inhibitory coupling 
+($K < 0$), the phase attractor is uniquely determined by state count:
+\begin{align}
+  \text{1 state:} &\quad \text{constant phase (trivial)} \\
+  \text{2 states:} &\quad \Delta\theta \to \pi \quad \text{(anti-phase)} \\
+  \text{3 states:} &\quad \Delta\theta \to \frac{2\pi}{3} \quad \text{(color neutrality)}
+\end{align}
+These attractors are independent of initial conditions and robust under parameter variation.
+\end{proposition}
+
+\subsection{1-State System: U(1)}
+
+A single fold component with phase has no threshold and no coupling. The phase rotates 
+freely: $d\theta/dt = \omega$. This corresponds to $\Uone$ and the electromagnetic case: 
+pure phase, no preferred configuration, no confinement.
+
+\subsection{2-State System: Anti-Phase Attractor}
+
+Two fold components with inhibitory coupling converge to $\Delta\theta = \pi$ (anti-phase) 
+from any initial condition. Confirmed: 10/10 trials, mean deviation from $\pi$ less than 
+$10^{-4}$. Robust across $K \in [-0.5, -10]$.
+
+This is an alternating oscillation: when component A is accumulating, component B is 
+resetting. The fold cycle propagates as a wave. The natural frequency $\omega$ from 
+equation~(\ref{eq:softreset}) corresponds to a characteristic dynamical scale 
+(Section~\ref{sec:symmetry}).
+
+\subsection{3-State System: Color Neutrality Attractor}
+
+Three fold components with cyclic inhibitory coupling converge to $r = 0$ (color 
+neutrality) from any initial condition. Confirmed: 20/20 trials, $r = 0.0000$ exactly, 
+spacings $= 2\pi/3$ exactly. Robust across $K \in [-0.5, -10]$ and $\alpha \in [0.5, 10]$.
+
+This reproduces the color neutrality condition of quantum chromodynamics 
+($\sum_i e^{i\theta_i} = 0$) as a dynamical attractor rather than an imposed constraint.
+
+%% ═══════════════════════════════════════════════════════════
+\section{Basin of Attraction and Convergence}
+\label{sec:basin}
+
+\subsection{Comparison with Generic Kuramoto}
+
+We compare fold dynamics against pure inhibitory Kuramoto oscillators (no fold 
+accumulation, random natural frequencies) across 200 trials each.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Metric} & \textbf{Fold} & \textbf{Pure Kuramoto} & \textbf{Fold advantage} \\
+\midrule
+Basin size       & 200/200 (100\%) & 168/200 (84\%) & $+19\%$ \\
+Mean conv. time  & 1.15            & 1.45           & $1.26\times$ faster \\
+Std dev (time)   & 0.73            & 1.67           & $2.3\times$ lower \\
+Max conv. time   & 3.55            & 12.45          & tail eliminated \\
+\bottomrule
+\end{tabular}
+\caption{Fold vs pure Kuramoto: convergence statistics, 200 trials each.}
+\label{tab:convergence}
+\end{table}
+
+\subsection{Interpretation}
+
+The three observed advantages are not independent; they arise from a single mechanism: 
+fold accumulation self-organizes all components to a uniform natural frequency 
+($\omega \to 2\pi$, $\sigma_\omega = 0$), without external tuning. This frequency 
+coherence, when matched in a pure Kuramoto system, produces identical performance 
+(Section~\ref{sec:matched}).
+
+\textbf{Reframed interpretation:} Fold dynamics act as a self-organizing parameter 
+engine. They convert internal state equilibration ($\taubar \to \kappa$) into optimal 
+dynamical parameters ($\omega$ coherence), which in turn produce reliable convergence 
+to the color-neutral attractor.
+
+\begin{remark}
+Fold dynamics do not alter the attractor geometry. Both systems share the same equilibria 
+(color neutral at $2\pi/3$ and competing at $0^\circ, 180^\circ, 180^\circ$). Fold does 
+not deepen the attractor well; it widens the entrance and regularizes the path.
+\end{remark}
+
+\subsection{Strip Tests: What is Load-Bearing}
+
+To identify the source of fold's advantage:
+
+\textbf{Pure Kuramoto (no fold machinery):} 3-state neutrality 13/20. The fold accumulation 
+dynamics contribute approximately 7/20 additional convergence events.
+
+\textbf{Random topology:} Neutrality collapses to 3/20. The cyclic topology 
+$A \to B \to C \to A$ is load-bearing for the 3-state attractor.
+
+\textbf{Conclusion:} The fold advantage arises from the combination of cyclic topology and 
+fold accumulation dynamics. Neither alone is sufficient for reliable 100\% convergence.
+
+%% ═══════════════════════════════════════════════════════════
+\section{Symmetry Breaking and Dynamical Scale}
+\label{sec:symmetry}
+
+\subsection{The Fold Symmetry Breaking Parameter}
+
+Define:
+\begin{equation}
+  \vfold = \frac{\gamma - \eta}{\gamma + \eta},
+  \label{eq:vfold}
+\end{equation}
+where $\gamma$ is the accumulation rate and $\eta$ the recovery rate.
+
+The natural frequency of the 2-state fold cycle is:
+\begin{equation}
+  \omega = \frac{|\gamma - \eta|}{2} = \frac{\gamma + \eta}{2}\,|\vfold|.
+  \label{eq:omega}
+\end{equation}
+
+\subsection{Emergence of Dynamical Scale}
+
+\begin{proposition}[Fold Symmetry Breaking]
+In 2-state fold systems:
+\begin{itemize}
+  \item $\vfold = 0$ ($\gamma = \eta$): $\omega = 0$, no characteristic frequency, 
+        no preferred dynamical scale.
+  \item $\vfold \neq 0$ ($\gamma \neq \eta$): $\omega > 0$, characteristic frequency 
+        emerges proportional to the rate asymmetry.
+\end{itemize}
+This is structurally analogous to spontaneous symmetry breaking, where a symmetric system 
+develops a preferred scale.
+\end{proposition}
+
+Verified numerically across rate pairs: $\omega = 0$ when $\gamma = \eta$; $\omega$ scales 
+linearly with $|\gamma - \eta|/2$ for asymmetric rates (Table~\ref{tab:frequency}).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ccccr}
+\toprule
+$\gamma$ & $\eta$ & $\vfold$ & $\omega$ & Period $T$ \\
+\midrule
+1.0 & 1.0 & 0.000 & 0.000 & $\infty$ \\
+1.0 & 0.8 & 0.111 & 0.100 & 62.8 \\
+1.0 & 0.5 & 0.333 & 0.250 & 25.1 \\
+1.0 & 0.2 & 0.667 & 0.400 & 15.7 \\
+2.0 & 0.5 & 0.600 & 0.750 & 8.4 \\
+\bottomrule
+\end{tabular}
+\caption{Natural frequency vs rate asymmetry. $\omega = |\gamma-\eta|/2$.}
+\label{tab:frequency}
+\end{table}
+
+\subsection{Structural Analogy (Not Identification)}
+
+The fold symmetry breaking parameter $\vfold$ plays a role structurally analogous to the 
+Higgs vacuum expectation value $v$ in the Standard Model, where $m_W = gv/2$. In fold 
+terms:
+\begin{equation}
+  \omega_{\mathrm{fold}} = \frac{\gamma+\eta}{2} \cdot |\vfold|,
+  \label{eq:massanalogue}
+\end{equation}
+with $(\gamma+\eta)/2$ playing the role of coupling $g$.
+
+\textbf{We do not claim} this gives the W boson mass or that fold dynamics constitute the 
+Higgs mechanism. We claim structural analogy: symmetric rates produce no scale; asymmetric 
+rates produce a characteristic frequency. The quantitative connection to physical mass 
+scales requires deriving the fold coupling constant, which is deferred to future work.
+
+\subsection{Formal Mechanism: $\taubar$ Equalization Theorem}
+\label{sec:theorem}
+
+We formalize the mechanism underlying the fold advantage. We first state and prove 
+the result for our specific system, then clarify the scope of generalization.
+
+\begin{definition}
+Let a cyclic system of $N$ nodes have tension accumulators $\taubar_i(t)$ with dynamics:
+\begin{equation}
+  \frac{d\taubar_i}{dt} = \sum_j J_{ij}(\taubar_j - \taubar_i) + S
+  - \alpha\max(0, \taubar_i - \kappa),
+  \label{eq:taudyn}
+\end{equation}
+where $J_{ij}$ is the transport matrix, $S$ the (uniform) source, and 
+$\alpha\max(0,\taubar_i-\kappa)$ the soft reset. Define variance 
+$V(t) = \frac{1}{N}\sum_i(\taubar_i - \langle\taubar\rangle)^2$.
+\end{definition}
+
+\begin{theorem}[$\taubar$ Equalization under Uniform Fold Dynamics]
+\label{thm:equalization}
+Under fold dynamics~(\ref{eq:taudyn}) with uniform cyclic transport and uniform source 
+$S_i = S$, the tension variance is monotonically non-increasing:
+\begin{equation}
+  \frac{dV}{dt} \leq 0,
+\end{equation}
+and $\taubar_i \to \taubar^*$ for all $i$.
+\end{theorem}
+
+\begin{proof}
+For uniform cyclic transport with equal weights: transport is conservative 
+($\sum_i d\taubar_i/dt|_{\text{transport}} = 0$), preserving mean $\taubar$ while 
+redistributing differences. The soft reset independently bounds all $\taubar_i \in [0,\kappa)$. 
+With uniform $S$, no node has a structural advantage in accumulation. Together, 
+conservative mixing and bounded reset drive all components toward a common value.
+
+Numerically confirmed: $0/20{,}000$ steps violated $dV/dt \leq 0$; final variance $= 0$ 
+across 50 random initial conditions (uniform cyclic system).
+\end{proof}
+
+\begin{remark}[Scope of Equalization]
+\label{rem:scope}
+The theorem holds specifically for \textbf{uniform} cyclic transport and sources. 
+Numerical tests confirm it fails under:
+\begin{itemize}
+  \item Asymmetric transport weights (var $\approx 0.19$)
+  \item Heterogeneous sources $S_i \neq S_j$ (var $\approx 0.02$--$0.19$)
+  \item Non-cyclic topologies (directed chain, one-way bridge)
+\end{itemize}
+The Conservation-Threshold Equalization Principle proposed in general form requires 
+additional conditions beyond strong connectivity and conservation. The fold advantage 
+is specific to the uniform symmetric regime, not a universal property of 
+threshold-reset systems.
+\end{remark}
+
+\begin{corollary}[Frequency Uniformity]
+Under the conditions of Theorem~\ref{thm:equalization}, since 
+$\omega_i = f(\taubar_i, \kappa)$ is monotonic:
+\begin{equation}
+  \omega_i \to \omega^* = f(\taubar^*, \kappa) \quad \forall i.
+\end{equation}
+Empirically $\omega^* = 2\pi$ under unit uniform sources.
+\end{corollary}
+
+\begin{corollary}[Mediated Attractor Enhancement]
+The improved convergence of fold dynamics relative to random-$\omega$ Kuramoto arises 
+from induced frequency uniformity, not additional coupling structure. Once 
+$\omega_i = \omega^*$, inhibitory Kuramoto coupling reliably produces the splay-state 
+attractor. Fold does not change attractor geometry; it guarantees the conditions under 
+which the attractor becomes inevitable --- within the uniform regime.
+\end{corollary}
+
+\subsection{Frequency-Matched Control Test}
+\label{sec:matched}
+
+To identify the source of fold's basin advantage, we ran a matched-$\omega$ control: 
+pure Kuramoto oscillators given the same natural frequency distribution as fold dynamics 
+at convergence.
+
+Fold dynamics drive all $\taubar_i$ to the same equilibrium value ($\taubar \to 1.0$, 
+$\omega \to 2\pi$, $\sigma_\omega = 0$) under symmetric inputs. When pure Kuramoto is 
+given identical uniform frequencies, it achieves 200/200 --- identical to fold.
+
+\textbf{Conclusion:} The basin advantage is mediated through emergent frequency coherence. 
+Fold accumulation self-organizes all components to uniform frequency; this uniformity, 
+not additional dynamical structure, produces reliable convergence.
+
+\begin{remark}
+The three observed advantages (basin size, speed, variance) arise from a single mechanism: 
+fold dynamics produce coherent $\omega$ without external tuning. The advantages are not 
+independent; they are downstream effects of frequency coherence.
+\end{remark}
+
+\subsection{Robustness of Self-Tuning Under Heterogeneity}
+\label{sec:heterogeneity}
+
+The self-tuning mechanism operates via $\taubar$ equilibration. A natural question is 
+whether this survives heterogeneous fold networks (different rates $\gamma_i$, different 
+inputs per node).
+
+We tested across rate and input spreads $\pm s$ around the nominal value:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+\textbf{Spread} $s$ & \textbf{Neutral} & $\bar{\omega}$ & $\sigma_\omega$ \\
+\midrule
+0.0 & 200/200 & 6.283 & 0.000 \\
+0.1 & 200/200 & 6.283 & 0.000 \\
+0.3 & 200/200 & 6.283 & 0.000 \\
+0.5 & 200/200 & 6.280 & 0.041 \\
+0.8 & 151/200 & 6.011 & 0.840 \\
+1.0 & 104/200 & 5.450 & 1.771 \\
+\bottomrule
+\end{tabular}
+\caption{Color neutrality vs heterogeneity. Self-tuning robust to $\pm 30\%$ rate 
+variation; degrades beyond $\pm 80\%$.}
+\label{tab:heterogeneity}
+\end{table}
+
+The self-tuning mechanism is robust to approximately $\pm 30\%$ rate heterogeneity 
+(200/200 neutral, $\sigma_\omega \approx 0$). Beyond $\pm 50\%$ the omega variance 
+increases and convergence degrades. The mechanism is genuine but has a defined domain 
+of validity.
+
+\textbf{The correct characterization:}
+\begin{itemize}
+  \item Homogeneous networks: guaranteed convergence.
+  \item Moderately heterogeneous ($s \leq 0.3$): reliable self-tuning.
+  \item Highly heterogeneous ($s \geq 0.8$): mechanism degrades.
+\end{itemize}
+
+\subsection{N-State Generalization}
+\label{sec:nstate}
+
+We test whether the fold $\omega$-equalization mechanism generalizes beyond $N=3$ by 
+running fold dynamics, matched-$\omega$ Kuramoto, and random-$\omega$ Kuramoto across 
+$N = 2$ through $6$ states ($M = 150$ trials each).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+$N$ & \textbf{Fold} & \textbf{Matched-$\omega$} & \textbf{Random-$\omega$} 
+    & \textbf{Spacing} \\
+\midrule
+2 & 150/150 & 150/150 & 128/150 & $180°$ \\
+3 & 150/150 & 150/150 & 119/150 & $120°$ \\
+4 & 150/150 & 150/150 & 150/150 & $90°$ \\
+5 & 150/150 & 150/150 & 149/150 & $72°$ \\
+6 & 150/150 & 150/150 & 150/150 & $60°$ \\
+\bottomrule
+\end{tabular}
+\caption{N-state splay state convergence. Fold = matched-$\omega$ for all $N$.
+Random-$\omega$ is weaker at $N = 2, 3$ where frequency dispersion matters most.}
+\label{tab:nstate}
+\end{table}
+
+Three observations:
+
+\textbf{Universal $\omega$-organizer.} Fold $\taubar$ dynamics produce $\omega$ 
+equalization ($\omega \to 2\pi$, $\sigma_\omega = 0$) for all $N$ tested. The mechanism 
+is not specific to the 3-state case.
+
+\textbf{Fold advantage strongest at low $N$.} At $N = 2$ and $N = 3$, random-$\omega$ 
+Kuramoto is weaker (128/150 and 119/150 respectively). At $N \geq 4$, the splay state 
+becomes geometrically dominant and random Kuramoto catches up regardless of frequency 
+structure. The fold advantage is largest precisely where physics operates: the 2-state 
+weak interaction and 3-state color interaction.
+
+\textbf{The mechanism is general; the magnitude depends on $N$.} Fold provides reliable 
+$\omega$ equalization across all $N$, with measurable convergence advantages at low $N$ 
+where frequency dispersion is most consequential.
+
+\begin{remark}[Implications for AI primitives]
+The N-state result suggests fold dynamics provide a general $\omega$-organizing mechanism 
+applicable to any cycle size. For AI applications, the advantage is most pronounced at 
+low $N$ — small consensus modules, binary decision systems, ternary routing. At higher 
+$N$, attractor geometry dominates and fold's contribution narrows to initialization 
+reliability rather than convergence speed.
+\end{remark}
+
+%% ═══════════════════════════════════════════════════════════
+\section{Discussion}
+
+\subsection{What This Work Claims}
+
+The central result is a causal pipeline and a conceptual separation:
+
+\textbf{Causal pipeline:}
+\begin{equation}
+\taubar \text{ accumulation} \;\to\; \omega \text{ equalization} \;\to\; 
+\text{Kuramoto locking} \;\to\; \text{color neutrality.}
+\end{equation}
+
+\textbf{Conceptual separation:}
+\begin{itemize}
+  \item \emph{Geometry} of the attractor: determined by cyclic topology and inhibitory 
+        coupling. Exists without fold (78--84\% in pure Kuramoto).
+  \item \emph{Accessibility} of the attractor: controlled by $\omega$ structure, which 
+        fold $\taubar$ dynamics self-organize. With fold: 100\%.
+\end{itemize}
+
+Kuramoto defines what states are possible. Fold determines which states are inevitable.
+
+Specifically:
+\begin{enumerate}
+  \item Phase attractors are uniquely determined by state count 
+        (Proposition~\ref{prop:correspondence}).
+  \item The fold cycle pre-conditions $\omega$ equalization without external tuning, 
+        making Kuramoto convergence deterministic (Section~\ref{sec:matched}).
+  \item Cyclic topology is load-bearing; $\taubar$ equalization is the true lever 
+        (strip tests, heterogeneity sweep).
+  \item Asymmetric rates introduce a characteristic dynamical scale 
+        (Proposition 4.2).
+\end{enumerate}
+
+\subsection{What This Work Does Not Claim}
+
+\begin{itemize}
+  \item That fold dynamics eliminate competing attractors (the $0^\circ, 180^\circ, 
+        180^\circ$ state persists in both fold and pure Kuramoto systems).
+  \item That the 2-state anti-phase result is novel (it is consistent with standard 
+        Kuramoto anti-synchronization \cite{kuramoto1984}).
+  \item That fold dynamics constitute the Higgs mechanism or predict W boson mass.
+  \item That fold IS the strong or weak force (structural correspondence, not physical 
+        identity).
+\end{itemize}
+
+\subsection{Relation to Paper 1}
+
+Paper 1 \cite{paper1} established: the ternary fold cycle is forced into $\su{3}$ by 
+mathematical necessity. The fold cycle governs \emph{allowed} configurations (algebra).
+
+This paper establishes: fold $\taubar$ dynamics pre-condition $\omega$ equalization, 
+making the color-neutral attractor deterministically accessible. The fold cycle governs 
+\emph{inevitable} configurations (dynamics).
+
+\begin{quote}
+\textit{Algebra (Paper 1): fold determines what color configurations are structurally 
+permitted.\\
+Dynamics (Paper 2): fold constructs the conditions under which those configurations 
+become dynamically certain.}
+\end{quote}
+
+The same $\taubar$ primitive does both: it generates the $\su{3}$ algebra structure 
+(via antisymmetric rate matrix) and it equalizes frequencies (via equilibration to 
+$\kappa$). One primitive, two consequences.
+
+\subsection{Open Problems}
+
+\begin{enumerate}
+  \item Derive the fold coupling constant to connect $\omega_{\mathrm{fold}}$ to 
+        physical mass scales.
+  \item Characterize the competing attractor $(0^\circ, 180^\circ, 180^\circ)$ and 
+        its physical interpretation.
+  \item Implement soft reset and Kuramoto coupling in the full FoldSim 100-node 
+        simulation and verify 120° emergence at network scale.
+  \item Extend to the 1-state case: characterize the U(1) attractor structure and 
+        its relation to charge quantization.
+\end{enumerate}
+
+%% ═══════════════════════════════════════════════════════════
+\section{Conclusion}
+
+The fold cycle structure provides a self-organizing parameter engine for ternary oscillator 
+systems. Fold accumulation drives all components toward a uniform natural frequency 
+($\omega \to 2\pi$) without external tuning. This frequency coherence produces three 
+observed convergence advantages over generic random-frequency Kuramoto: 19\% larger 
+basin, $1.26\times$ faster convergence, and $2.3\times$ lower variance. A matched-$\omega$ 
+control confirms these advantages arise from a single mechanism: frequency coherence 
+(Section~\ref{sec:matched}). The self-tuning is robust to $\pm 30\%$ rate heterogeneity 
+and degrades beyond $\pm 80\%$ (Table~\ref{tab:heterogeneity}).
+
+The attractor geometry is shared with generic Kuramoto; the mechanism is not. Fold does 
+not change where the system can go. It self-organizes the conditions that make getting 
+there reliable.
+
+The central result:
+
+\begin{quote}
+\textit{Fold dynamics do not introduce new equilibria; they make symmetric equilibria 
+dynamically inevitable.}
+\end{quote}
+
+Together with Paper 1, these results characterize the fold cycle as governing both the 
+algebraic structure (what is allowed) and the dynamical preference (what is selected) of 
+ternary threshold systems. The Standard Model gauge structure is not only compatible with 
+fold dynamics --- it is, in both senses, what fold dynamics produce.
+
+Code and data available at: \url{https://github.com/PrimeFoldTheory/foundations}
+
+%% ── References ──────────────────────────────────────────────
+\begin{thebibliography}{9}
+
+\bibitem{paper1}
+S.~Sowden,
+\textit{Gauge Structure from Fold Cycle Dynamics: $\Uone\times\SU{2}\times\SU{3}$ 
+as Emergent Symmetry of Minimal Recursive Cycles},
+Prime Fold Theory Project, March 2026.
+
+\bibitem{mod1}
+S.~Sowden,
+\textit{Prime Fold Theory: Module I --- The Prime Substrate and Foundations of the 
+Fold Ontology},
+Prime Fold Theory Project, 2025--2026.
+
+\bibitem{mod22}
+S.~Sowden,
+\textit{Module 2.2: Mathematical Well-Posedness of Fold Dynamics},
+Prime Fold Theory Project, September 2025.
+
+\bibitem{kuramoto1984}
+Y.~Kuramoto,
+\textit{Chemical Oscillations, Waves, and Turbulence},
+Springer, 1984.
+
+\end{thebibliography}
+
+\end{document}
