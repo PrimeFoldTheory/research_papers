@@ -43,9 +43,18 @@ state variables $(m_i, m_j, \kappa)$.
 Standard diffusion ($g = \mathrm{const}$) violates the
 Anti-Zeno bound at large gradients and is therefore inadmissible.
 The canonical locally-compliant closure is the saturation form
-$g = D\,m_i/(m_i + |\Delta m|)$; the minimal perturbative closure
-is $g = D(1 - \alpha|\Delta m|/\kappa)$ with $\kappa$ as the
+\begin{equation*}
+  g = D\,\frac{m_i}{m_i + |m_j - m_i|};
+\end{equation*}
+the minimal perturbative closure
+is $g = D(1 - \alpha|m_j-m_i|/\kappa)$ with $\kappa$ as the
 natural local scale.
+The linear form used in Module~2.3
+(which used global $m_{\max}$ normalisation and therefore
+violates pre-geometric locality)
+is the leading-order approximation of the canonical local closure
+with $m_i$ replaced by the global $m_{\max}$;
+it is superseded by the saturation form.
 Shell formation from Module~2.3 therefore follows
 from Module~2.2 constraints, not from an independent assumption.
 \end{abstract}
@@ -79,6 +88,14 @@ The locally compliant canonical form is:
   \label{eq:gdt_local}
 \end{equation}
 which depends only on the local pair $(m_i, m_j)$.
+
+\textit{Relationship between forms:} The linear form of
+Module~2.3 (Eq.~\ref{eq:gdt}) is the leading-order approximation
+of the canonical saturation closure (Eq.~\ref{eq:gdt_local})
+with $m_i$ replaced by the global $m_{\max}$ as the normalisation
+scale. The two forms share the same qualitative behavior
+and produce the same fixed-point $C \approx 1.014$.
+The saturation form is preferred as it is strictly local.
 
 This paper provides the missing derivation. The conclusion
 is that Eq.~\eqref{eq:gdt} is not a separate assumption but
@@ -397,8 +414,13 @@ This is flagged as an open problem.
 at large gradients.\\[2pt]
 \textbf{Corollary:} All admissible fold transport laws
 satisfy $g \to 0$ as $|\Delta m| \to \infty$.\\[2pt]
-\textbf{Proposition:} The linear form of Module~2.3 is
-the minimal (first-order) Anti-Zeno-compliant closure.\\[4pt]
+\textbf{Proposition:} The saturation form
+$g = D\,m_i/(m_i+|m_j-m_i|)$ is the canonical
+locally-compliant closure; the $\kappa$-scaled form
+$g = D(1-\alpha|\Delta m|/\kappa)$ is the minimal
+perturbative closure. The linear form of Module~2.3
+($m_{\max}$ normalisation) is the leading-order
+approximation but violates pre-geometric locality.\\[4pt]
 Gradient-dependent transport is not assumed. It is required.\\[2pt]
 Shell formation follows from Module~2.2, not from an
 independent transport assumption.
