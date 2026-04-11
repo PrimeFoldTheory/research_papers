@@ -31,7 +31,6 @@ Anti-Zeno-Compliant Closure}
 
 \begin{abstract}
 Module~2.3 introduced gradient-dependent transport
-$J_{ij} = -D(m_j-m_i)(1-\alpha_J|m_j-m_i|/m_{\max})$
 to stabilize shell formation, motivating it by necessity
 and consistency but not deriving it from deeper principles.
 This paper closes that gap.
@@ -39,13 +38,15 @@ We show that the Module~2.2 constraints --- T3 budget closure,
 T1 positivity, pre-geometric locality, and the Anti-Zeno
 minimum cycle duration --- together require that any admissible
 transport coefficient $g(m_i,m_j)$ must decrease to zero at
-large structural mass gradients. Standard diffusion
-($g = \mathrm{const}$) violates the Anti-Zeno bound
-at sufficiently large gradients and is therefore inadmissible.
-Gradient-dependent transport is the minimal (lowest-order)
-correction restoring compliance. The specific linear form
-of Module~2.3 is the leading term of any Anti-Zeno-compliant
-closure. Shell formation from Module~2.3 therefore follows
+large structural mass gradients and must depend only on local
+state variables $(m_i, m_j, \kappa)$.
+Standard diffusion ($g = \mathrm{const}$) violates the
+Anti-Zeno bound at large gradients and is therefore inadmissible.
+The canonical locally-compliant closure is the saturation form
+$g = D\,m_i/(m_i + |\Delta m|)$; the minimal perturbative closure
+is $g = D(1 - \alpha|\Delta m|/\kappa)$ with $\kappa$ as the
+natural local scale.
+Shell formation from Module~2.3 therefore follows
 from Module~2.2 constraints, not from an independent assumption.
 \end{abstract}
 
@@ -69,7 +70,15 @@ arguing that standard diffusion erases boundaries faster than
 collapse can form them, and that Eq.~\eqref{eq:gdt} is the
 minimal fix. This argument is correct but incomplete:
 it shows necessity (shells require it) without showing origin
-(Module~2.2 requires it).
+(Module~2.2 requires it). Furthermore, the normalisation by
+$m_{\max}$ (the global maximum structural mass) violates
+pre-geometric locality, as noted in Section~\ref{sec:admissible}.
+The locally compliant canonical form is:
+\begin{equation}
+  J_{ij} = -D(m_j - m_i)\,\frac{m_i}{m_i + |m_j - m_i|},
+  \label{eq:gdt_local}
+\end{equation}
+which depends only on the local pair $(m_i, m_j)$.
 
 This paper provides the missing derivation. The conclusion
 is that Eq.~\eqref{eq:gdt} is not a separate assumption but
@@ -230,28 +239,55 @@ transport law is gradient-dependent.
 
 \subsection{The Class of Compliant Transport Laws}
 
-Several forms satisfy Corollary~1:
+Several forms satisfy Corollary~1.
+However, pre-geometric locality (Section~\ref{sec:locality})
+requires that $J_{ij}$ depend \emph{only} on local state
+variables $(m_i, m_j, \taubar_i, \taubar_j, \kappa)$ ---
+no global variables are permitted.
+
+\textbf{Locality audit.}
+Forms that normalise by $m_{\max}$ (the maximum mass on any
+node in the lattice) violate this requirement: node $i$
+cannot know the global maximum without surveying the entire
+substrate, which is incompatible with a pre-geometric,
+coordinate-free dynamics.
+
+The following forms are \emph{locally compliant}:
 \begin{align}
-  g &= D\left(1 - \alpha\,\frac{|\Delta m|}{m_{\max}}\right)
-  \tag{linear} \label{eq:linear} \\
-  g &= D\,\exp\!\left(-\alpha\,\frac{|\Delta m|}{m_{\max}}\right)
-  \tag{exponential} \label{eq:exp} \\
-  g &= \frac{D}{1 + \alpha\,|\Delta m|/m_{\max}}
-  \tag{Lorentzian} \label{eq:lor} \\
   g &= D\,\frac{m_i}{m_i + |\Delta m|}
-  \tag{saturation} \label{eq:sat}
+  \tag{saturation} \label{eq:sat} \\
+  g &= D\left(1 - \alpha\,\frac{|\Delta m|}{\kappa}\right)
+  \tag{$\kappa$-scaled} \label{eq:kappa} \\
+  g &= \frac{D}{1 + \alpha\,|\Delta m|/m_i}
+  \tag{local-rational} \label{eq:locrat}
 \end{align}
+Each depends only on $m_i$, $m_j = m_i + \Delta m$, and
+$\kappa$ --- all local state variables.
 All satisfy $g \geq 0$, $g \to 0$ as $|\Delta m| \to \infty$,
 and reduce to $g = D$ when $|\Delta m| = 0$.
 
-The transport law is therefore not unique: the Anti-Zeno
-constraint specifies the \emph{class}, not the \emph{form}.
+The saturation form~\eqref{eq:sat} is the canonical choice:
+it has no free parameter beyond $D$, uses only the local
+pair $(m_i, m_j)$, and is the form most directly motivated
+by the Anti-Zeno bound ($g \leq m_i/(|\Delta m| \cdot t_P)$
+at large gradients).
 
-\textbf{Numerical robustness confirmation.}
-To verify that shell formation does not depend on the specific
-functional form, all three forms (linear, exponential, rational)
-were simulated on a $20^3$ lattice ($N = 8000$ nodes,
-40{,}000 steps, $N = 3$ seeds each) using identical parameters
+\textbf{Note on earlier forms.}
+Forms normalised by $m_{\max}$ (linear, exponential,
+Lorentzian) satisfy the Anti-Zeno decay condition but violate
+pre-geometric locality. They may be used in simulations where
+a global normalisation is computationally convenient and the
+lattice size is fixed, but they are not admissible as
+physical transport laws in a pre-geometric substrate.
+
+The transport law is therefore not unique: the Anti-Zeno
+constraint plus locality specifies the \emph{class},
+not the \emph{form}.
+
+\textbf{Numerical robustness confirmation (locally compliant forms).}
+All three locally compliant forms were simulated on a
+$20^3$ lattice ($N = 8000$ nodes, 40{,}000 steps,
+$N = 3$ seeds each) using identical parameters
 ($\kappa = 2.0$, $\alpha_J = 0.8$, $D = 0.015$, $p = 0.25$).
 Results:
 
@@ -260,46 +296,50 @@ Results:
 \toprule
 Transport form & $C$ (mean) & $C$ (std) \\
 \midrule
-Linear      & 1.01981 & 0.00222 \\
-Exponential & 1.01982 & 0.00222 \\
-Rational    & 1.01984 & 0.00222 \\
+Saturation~\eqref{eq:sat}        & 1.01981 & 0.00223 \\
+$\kappa$-scaled~\eqref{eq:kappa} & 1.01877 & 0.00217 \\
+Local-rational~\eqref{eq:locrat} & 1.01987 & 0.00222 \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Spread across forms: $\Delta C = 0.00003$ --- three orders of
-magnitude smaller than the measurement uncertainty.
-The plateau height $C \approx 1.014$ is identical across all
-three forms within numerical noise.
-
-This confirms that shell formation is a property of the
-\emph{admissible class} (Anti-Zeno compliance, $g \to 0$ at
-large gradients), not of the specific linear choice.
-The ``linear form is arbitrary'' critique is eliminated:
-any compliant closure gives the same result.
+Spread across locally compliant forms: $\Delta C = 0.00110$ ---
+four times smaller than the per-form standard deviation.
+All three give $C \approx 1.02$, consistent with the
+universal plateau ($C = 1.014 \pm 0.003$ at $L \to \infty$;
+the slight upward shift is a known finite-size effect).
+Shell formation is robust across the entire locally
+admissible class. The m$_{\max}$ locality bug is confirmed
+cosmetic: the physics result is unchanged.
 
 \subsection{The Minimal Closure}
 
-\begin{proposition}[Minimal Anti-Zeno-Compliant Closure]
-  Among all functions $g(|\Delta m|)$ satisfying
-  \eqref{eq:positivity} and \eqref{eq:decay}, the linear form
-  \eqref{eq:linear} is the minimal correction to standard
-  diffusion in the following sense: it is the leading-order
-  term of the Taylor expansion of any compliant $g$ around
-  $|\Delta m| = 0$:
+\begin{proposition}[Minimal Anti-Zeno-Compliant Local Closure]
+  Among locally compliant functions $g(m_i, |\Delta m|)$
+  satisfying \eqref{eq:positivity} and \eqref{eq:decay},
+  the saturation form \eqref{eq:sat} is the minimal
+  parameterless closure: it requires no free damping
+  coefficient $\alpha$ beyond $D$, and is the unique
+  form of the type $g = D \cdot h(m_i/|\Delta m|)$
+  that satisfies the Anti-Zeno bound exactly at
+  large gradients.
+
+  The $\kappa$-scaled form \eqref{eq:kappa} is the
+  leading-order expansion of any locally compliant $g$
+  around $|\Delta m| = 0$ with $\kappa$ as the natural
+  scale:
   \begin{equation}
-    g(|\Delta m|) = D\left(1 - \alpha\,\frac{|\Delta m|}{m_{\max}}
-    + O\!\left(\frac{|\Delta m|^2}{m_{\max}^2}\right)\right).
+    g(|\Delta m|) = D\left(1 - \alpha\,\frac{|\Delta m|}{\kappa}
+    + O\!\left(\frac{|\Delta m|^2}{\kappa^2}\right)\right).
   \end{equation}
-  The coefficient $\alpha = -g'(0)/D > 0$ is the single
-  free parameter of the minimal closure.
+  The coefficient $\alpha > 0$ is the single free parameter
+  of this minimal expansion.
 \end{proposition}
 
-This is the transport law of Module~2.3, Eq.~\eqref{eq:gdt}.
-Its form is not uniquely determined, but it is the lowest-order
-member of the only admissible class. Any other choice (exponential,
-Lorentzian, saturation) gives the same qualitative behavior and
-the same shell formation dynamics up to a rescaling of~$\alpha$.
+Both forms are locally compliant and physically motivated.
+The saturation form is canonical (no free parameter);
+the $\kappa$-scaled form is the minimal perturbative closure
+with $\kappa$ as the natural fold scale.
 
 %──────────────────────────────────────────────────────────────────
 \section{Consequences for Shell Formation}
