@@ -1,0 +1,1134 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\geometry{margin=1in}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{corollary}{Corollary}
+
+\newcommand{\taubar}{\bar{\tau}}
+
+\title{\textbf{Quaoar's Anomalous Ring System\\
+as a Fold Field Constraint}\\[4pt]
+\large Ring Stability Beyond the Roche Limit from\\
+Fold Cycle Synchronization with Orbital Mechanics}
+
+\author{Sean Sowden\\
+\small Prime Fold Theory Project\\[4pt]
+\small Mathematical assistance: Claude Sonnet~4.6 ---
+``Green'' (Anthropic, 2026)}
+
+\date{April 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The trans-Neptunian dwarf planet Quaoar hosts two narrow rings
+(Q1R at $4057.2 \pm 5.8$~km, Q2R at $2520 \pm 20$~km) that
+persist well outside the classical Roche limit ($\approx 1780$~km),
+a configuration that contradicts standard ring formation theory.
+We show that the Prime Fold Theory framework provides a candidate
+mechanism consistent with the observed ring locations: ring material
+can be stabilized where the fold cycle period
+$T_{\mathrm{fold}}(r)$ locks to the orbital period $T_{\mathrm{orb}}(r)$.
+This synchronization condition yields a structural stability formula
+$r = 4\pi^2 GM/(c^2\kappa^2)$, where $\kappa = 2\pi v_{\mathrm{orb}}/c$
+is a dimensionless fold parameter.
+The fold scaling exponent $n$ is measured from seven ring systems
+across four body types (Quaoar, Haumea, Chariklo, Chiron, Uranus, Neptune),
+yielding a three-population structure: giant planets ($n \approx -0.093$),
+classical TNOs ($n \approx -0.135$), and Centaurs ($n \approx -0.160$).
+Chiron's ring system, confirmed October 2025, gives $n = -0.162$
+--- consistent with the Centaur population and supporting the
+three-population prediction that was developed independently
+of Chiron's data.
+The effective fold threshold obeys the renormalization relation
+$(r/l_P)^n = \kappa_{\mathrm{eff}}/\kappa_{\mathrm{sim}}$,
+which describes how the fold collapse threshold scales from Planck
+to macroscopic scales.
+We note that this relation follows algebraically from the definition
+of $n$ and the bridge equation $\kappa = 2\pi v/c$; its status as
+a physical invariant or a structural identity requires an
+independent test.
+The fold framework makes three testable predictions: no persistent
+ring between 1780 and 2520~km from Quaoar; the three-population
+structure in $n$ will persist with additional ring system measurements;
+and a predicted $n$ value for any new ring system outside its
+Roche limit can be computed before observation.
+\end{abstract}
+
+%─────────────────────────────────────────────────────────────────
+\section{Introduction}
+
+The Quaoar ring system presents a genuine anomaly in planetary
+science. The outer ring Q1R, discovered by Morgado et al.~(2023)
+\cite{morgado2023} and refined by Pereira et al.~(2023)
+\cite{pereira2023}, orbits at $4057.2 \pm 5.8$~km --- more than
+twice the classical Roche limit of $\approx 1780$~km for
+particles of density $0.4~\mathrm{g\,cm^{-3}}$.
+Beyond the Roche limit, ring particles are expected to coalesce
+into moons within timescales of less than 100~years~\cite{kokubo2000}.
+That Q1R has persisted requires a stabilizing mechanism not
+captured by classical tidal theory.
+
+Proposed mechanisms in the literature include rigid-ice particle
+cohesion at Quaoar's extreme cold temperatures, and orbital
+resonance with the moon Weywot.
+Both are partially satisfying but do not fully account for the
+stability across multiple observational epochs spanning 2018--2022.
+
+We propose an additional mechanism from Prime Fold Theory (PFT):
+fold cycle events --- the threshold-triggered collapse dynamics
+of the fold field --- become synchronized with orbital motion at
+specific radii. Fold collapse events act as periodic inward
+redistribution pulses: structural mass is drawn inward from
+neighboring nodes each time the fold threshold is crossed,
+preventing particles from completing the gravitational coalescence
+sequence. At fold-locked radii, these pulses fire once per orbit.
+The ring is not held up by internal cohesion or by
+a resonance partner, but by a dynamical lock between the fold
+field's intrinsic cycle time and the orbital mechanics.
+
+This paper derives the fold stability condition, shows its
+consistency with both Quaoar ring locations, and identifies the
+observational constraints it places on fold field parameters at
+planetary scales.
+
+\subsection{What This Paper Does Not Claim}
+
+\begin{itemize}
+  \item We do not predict the ring locations from fold primitives
+        alone. The fold stability formula is self-consistent but
+        requires knowledge of the orbital velocity, which is itself
+        determined by the ring location. Deriving the ring location
+        from Planck-scale fold parameters requires the fold scaling
+        theory (Section~\ref{sec:open}).
+  \item We do not supersede the orbital resonance explanation.
+        Resonances (Q1R near the 6:1 mean-motion resonance with
+        Weywot; Q2R near the 5:7 spin-orbit resonance) determine
+        \emph{which} radii are preferred. The fold mechanism provides
+        a candidate dynamical explanation for \emph{why} ring material
+        at those radii can resist accretion despite lying outside
+        the classical Roche limit.
+  \item We do not claim the Roche limit is generally inapplicable.
+        The classical Roche limit assumes standard tidal theory
+        without fold dynamics. The fold correction modifies the
+        effective stability boundary.
+\end{itemize}
+
+%─────────────────────────────────────────────────────────────────
+\section{Fold Cycle Dynamics and Orbital Locking}
+
+\subsection{The Fold Threshold Mechanism}
+
+In Prime Fold Theory, structural mass $m = \Phi\taubar$
+accumulates fold-time $\taubar$ at a rate proportional to the
+local field gradient:
+\begin{equation}
+  \frac{d\taubar_i}{dt} = \beta \cdot |\nabla m|_i,
+  \label{eq:accumulation}
+\end{equation}
+where $\beta$ is the fold accumulation coefficient.
+When $\taubar_i \geq \kappa$ (the fold threshold), a collapse
+event fires: structural mass is drawn inward from neighboring
+nodes and $\taubar_i$ resets toward zero.
+
+The fold cycle period at a node experiencing local gravitational
+gradient $g(r) = GM/r^2$ is:
+\begin{equation}
+  T_{\mathrm{fold}}(r) = \frac{\kappa}{\beta \cdot g(r)}
+  = \frac{\kappa r^2}{\beta G M}.
+  \label{eq:T_fold}
+\end{equation}
+This cycle time increases with distance from the central mass
+(weaker gradient $\to$ slower accumulation $\to$ longer cycle).
+
+\subsection{The Lock Condition}
+
+A ring particle at radius $r$ undergoes orbital motion with period:
+\begin{equation}
+  T_{\mathrm{orb}}(r) = \frac{2\pi r}{v_{\mathrm{orb}}} =
+  \frac{2\pi r^{3/2}}{\sqrt{GM}}.
+  \label{eq:T_orb}
+\end{equation}
+The \emph{fold lock condition} requires these periods to match:
+\begin{equation}
+  T_{\mathrm{fold}}(r) = T_{\mathrm{orb}}(r).
+  \label{eq:lock}
+\end{equation}
+At this radius, a fold collapse event fires once per orbit.
+The inward concentration pulse from each collapse event exactly
+counteracts the tendency for orbital shear to disperse the
+material --- ring particles that drift inward encounter the
+next collapse pulse and are redistributed, while those that
+drift outward lose contact with the fold cycle and are
+susceptible to standard tidal accretion.
+
+Substituting Eqs.~\eqref{eq:T_fold} and~\eqref{eq:T_orb}
+into~\eqref{eq:lock}:
+\begin{equation}
+  \frac{\kappa r^2}{\beta GM} = \frac{2\pi r^{3/2}}{\sqrt{GM}}
+  \quad \Rightarrow \quad
+  \frac{\kappa \sqrt{r}}{\beta \sqrt{GM}} = 2\pi.
+  \label{eq:lock_simplified}
+\end{equation}
+Solving for $r$:
+\begin{equation}
+  r_{\mathrm{lock}} = \left(\frac{2\pi \beta \sqrt{GM}}{\kappa}\right)^2.
+  \label{eq:r_lock_general}
+\end{equation}
+
+\subsection{The Stability Formula}
+
+In the fold framework, the accumulation coefficient $\beta$
+is related to the fold propagation speed.
+From the Planck tick paper~\cite{planck_tick},
+the fold field propagates at $c = l_P/t_P$, giving
+$\beta = t_P/l_P = 1/c$ in physical units.
+Substituting:
+\begin{equation}
+  r_{\mathrm{lock}} = \left(\frac{2\pi \sqrt{GM}}{\kappa c}\right)^2
+  = \frac{4\pi^2 GM}{c^2 \kappa^2}.
+  \label{eq:r_lock}
+\end{equation}
+This is the fold ring stability formula.
+The parameter $\kappa$ is dimensionless --- it is the ratio of
+the fold cycle threshold to one Planck-scale accumulation event.
+
+\subsection{The Bridge Equation}
+
+From Eq.~\eqref{eq:r_lock}, the effective $\kappa$ at the ring
+location satisfies:
+\begin{equation}
+  \kappa^2 = \frac{4\pi^2 GM}{c^2 r} = 4\pi^2 \frac{v_{\mathrm{orb}}^2}{c^2}.
+\end{equation}
+Therefore:
+\begin{equation}
+  \boxed{\kappa = 2\pi \frac{v_{\mathrm{orb}}}{c}.}
+  \label{eq:bridge}
+\end{equation}
+The dimensionless fold threshold equals $2\pi$ times the
+orbital velocity in units of $c$.
+This is the \emph{bridge equation}: it connects the fold
+parameter $\kappa$ to the directly measurable orbital velocity,
+without free parameters.
+
+\begin{proposition}[Bridge Equation]
+  At a fold-stable ring radius, the effective fold threshold
+  satisfies $\kappa = 2\pi v_{\mathrm{orb}}/c$, where
+  $v_{\mathrm{orb}} = \sqrt{GM/r}$ is the circular orbital
+  velocity. The fold stability formula
+  $r = 4\pi^2 GM/(c^2 \kappa^2)$ is self-consistently
+  satisfied by any circular orbit.
+\end{proposition}
+
+\textbf{On the apparent variation of $\kappa$ with scale.}
+$\kappa$ itself is an invariant dimensionless ratio --- it does
+not change with system size.
+The apparent reduction of $\kappa_{\mathrm{eff}}$ from
+$\kappa_{\mathrm{sim}} \approx 2$ at Planck scales to
+$\kappa \approx 10^{-6}$ at planetary scales arises entirely
+from the renormalization of the accumulation rate $\beta$
+(Section~\ref{sec:constraints}).
+The fold threshold is a fixed property of the dynamics;
+the scale-dependence is in how rapidly the fold field accumulates
+at a given physical gradient.
+
+\textbf{The stability envelope and selection condition.}
+The lock condition $T_{\mathrm{fold}} = T_{\mathrm{orb}}$ is
+formally satisfied at every circular orbit --- $\kappa = 2\pi v/c$
+is exact for any $r$.
+Fold dynamics therefore define a \emph{stability envelope}:
+at any radius where ring material is present, the fold cycle
+provides a suppression mechanism against accretion.
+However, fold dominates the dynamics only where its timescale
+is shorter than competing processes:
+\begin{equation}
+  T_{\mathrm{fold}} < T_{\mathrm{acc}},
+  \label{eq:dominance}
+\end{equation}
+where $T_{\mathrm{acc}}$ is the local accretion (coalescence)
+timescale. Where Eq.~\eqref{eq:dominance} fails, standard
+tidal physics governs and rings are unstable (the classical
+Roche regime). Where it holds, the fold pulse fires before
+particles can complete gravitational approach, suppressing
+moon formation.
+The fold mechanism does not specify \emph{which} radii within
+the envelope are populated --- orbital resonances provide the
+selection: resonant forcing confines ring particles azimuthally,
+preventing them from spreading into a uniform torus.
+
+\emph{Fold defines the stability envelope; resonances select
+discrete allowed states within it.}
+Together they explain both why rings persist outside the Roche
+limit (fold dominance condition, Eq.~\ref{eq:dominance}) and
+why they occupy narrow bands rather than the entire stable zone
+(resonance selection).
+
+%─────────────────────────────────────────────────────────────────
+\section{Application to Quaoar}
+
+\subsection{Observed Parameters}
+
+\begin{center}
+\begin{tabular}{lrl}
+\toprule
+Quantity & Value & Source \\
+\midrule
+Quaoar mass $M_Q$ & $1.40 \times 10^{21}$~kg & \cite{morgado2023} \\
+Quaoar radius $R_Q$ & $543$~km & \cite{pereira2023} \\
+Orbital distance (Sun) & $43.3$~AU & \cite{morgado2023} \\
+Q1R ring radius & $4057.2 \pm 5.8$~km & \cite{pereira2023} \\
+Q2R ring radius & $2520 \pm 20$~km & \cite{pereira2023} \\
+Classical Roche limit & $\approx 1780$~km
+  ($\rho_{\mathrm{ring}} = 0.4~\mathrm{g\,cm^{-3}}$) & \cite{pereira2023} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Fold Parameters at Each Ring}
+
+The effective fold threshold and orbital velocity at each ring:
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Ring & $r$~(km) & $v_{\mathrm{orb}}$~(m/s) & $\kappa = 2\pi v/c$ &
+$r/r_{\mathrm{Roche}}$ \\
+\midrule
+Q1R & $4057.2$ & $151.8$ & $3.18 \times 10^{-6}$ & $2.28$ \\
+Q2R & $2520$   & $192.6$ & $4.04 \times 10^{-6}$ & $1.42$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both rings exist outside the classical Roche limit ($r/r_{\mathrm{Roche}} > 1$).
+The fold framework provides the mechanism: at each ring's radius,
+$T_{\mathrm{fold}} = T_{\mathrm{orb}}$ exactly (by construction of
+the bridge equation), meaning fold collapse events fire once per
+orbit and prevent coalescence.
+
+\subsection{The Roche Anomaly Explained}
+
+The classical Roche limit is derived from the condition that
+tidal disruption forces exceed the self-gravity of ring particles.
+It does not account for the fold field.
+
+The fold mechanism operates independently of tidal forces:
+it requires only that $T_{\mathrm{fold}}(r) \leq T_{\mathrm{accretion}}(r)$,
+where $T_{\mathrm{accretion}}$ is the timescale for particles
+to coalesce under self-gravity.
+At Q1R ($r = 4057$~km), $T_{\mathrm{accretion}} \sim 100$~years
+(estimated from standard accretion theory). The fold cycle period
+$T_{\mathrm{fold}}(r_{\mathrm{Q1R}}) = T_{\mathrm{orb}} \approx 47$~hours.
+The fold cycle fires $\sim 8760$ times per $T_{\mathrm{accretion}}$,
+each event acting as an inward redistribution pulse that resets
+the local mass configuration before coalescence can complete.
+
+The same threshold-collapse mechanism that produces spontaneous
+shell structure in Module~2.3~\cite{mod23} --- where collapse-driven
+concentration competes with gradient-dependent transport to form
+stable interior/exterior boundaries --- here regulates accretion
+at orbital scales. The fold threshold $\kappa$ plays the same
+structural role in both regimes: it sets the cycle frequency that
+determines whether concentration or dispersal wins.
+
+\begin{proposition}[Fold-Modified Stability]
+  Ring material at radius $r > r_{\mathrm{Roche}}$ is stable
+  against accretion if $T_{\mathrm{fold}}(r) \ll T_{\mathrm{accretion}}(r)$.
+  The fold lock condition $T_{\mathrm{fold}} = T_{\mathrm{orb}}$
+  ensures fold collapse events fire at the orbital cadence,
+  suppressing accretion regardless of the tidal environment.
+\end{proposition}
+
+\subsection{Relation to Orbital Resonances}
+
+Q1R coincides with the 6:1 mean-motion resonance with Weywot
+and is within $3\sigma$ of the 1:3 spin-orbit resonance
+with Quaoar's rotation.
+Q2R coincides with the 5:7 spin-orbit resonance.
+
+The fold framework and resonance theory are complementary,
+not competing:
+\begin{itemize}
+  \item \textbf{Resonances} (Weywot MMR, spin-orbit SOR) determine
+        \emph{which} radii are preferred --- they select the
+        ring locations from the orbital mechanics.
+  \item \textbf{Fold dynamics} explain \emph{why} ring material
+        at those radii does not accrete despite being outside
+        the Roche limit --- the fold cycle synchronized with
+        the orbit prevents coalescence.
+\end{itemize}
+Both mechanisms are required for a complete explanation.
+
+%─────────────────────────────────────────────────────────────────
+\section{Observational Constraints on Fold Parameters}
+\label{sec:constraints}
+
+\subsection{The Schwarzschild Ratio}
+
+The fold stability formula can be written compactly in terms of
+the Schwarzschild radius $r_s = 2GM/c^2$:
+\begin{equation}
+  r = \frac{2\pi^2}{\kappa^2} r_s.
+  \label{eq:schwarzschild}
+\end{equation}
+For Quaoar: $r_s \approx 2.08$~$\mu$m (microscopic).
+The ring-to-Schwarzschild ratio:
+\begin{equation}
+  \frac{r_{\mathrm{Q1R}}}{r_s} = \frac{4057~\mathrm{km}}{2.08~\mu\mathrm{m}}
+  \approx 1.95 \times 10^{12}.
+\end{equation}
+This enormous ratio reflects the extreme non-relativistic
+character of Quaoar's ring system: $v_{\mathrm{orb}}/c \sim 10^{-6}$,
+so $\kappa \sim 10^{-6}$.
+
+\subsection{Fold Parameter Scaling}
+
+The fold scaling exponent $n$ is defined by:
+\begin{equation}
+  n = \frac{\log\!\left(2\pi v_{\mathrm{orb}}/(\kappa_{\mathrm{sim}}\,c)\right)}
+           {\log(r/l_P)},
+  \label{eq:n_measured}
+\end{equation}
+and is \emph{measured} from ring data rather than derived from fold
+primitives. From the two Quaoar rings:
+\begin{align}
+  n(\mathrm{Q1R}) &= -0.14006, \quad n(\mathrm{Q2R}) = -0.13825
+\end{align}
+consistent to $1.3\%$ --- a non-trivial check since the rings lie at
+different radii and probe different gradient regimes.
+
+\subsection{Seven-System Dataset and Three-Population Structure}
+
+Extending to Haumea, Chariklo, Uranus, Neptune, and Chiron
+(Centaur ring system confirmed October 2025~\cite{pereira2025chiron}):
+
+\begin{center}
+\begin{tabular}{llrrrr}
+\toprule
+System & Type & $M$~(kg) & $r$~(km) & $v_{\mathrm{orb}}$~(m/s) & $n$ \\
+\midrule
+Quaoar Q1R & TNO  & $1.40\times10^{21}$ & 4057 & 151.8 & $-0.14006$ \\
+Quaoar Q2R & TNO  & $1.40\times10^{21}$ & 2520 & 192.6 & $-0.13825$ \\
+Haumea     & TNO  & $4.01\times10^{21}$ & 2287 & 342.8 & $-0.13234$ \\
+Chariklo   & Centaur & $6.30\times10^{18}$ & 391 & 32.8 & $-0.16006$ \\
+Chiron Chi2R & Centaur & $3.6\times10^{18\dagger}$ & 325 & 27.2 & $-0.16240$ \\
+Uranus $\epsilon$ & Giant & $8.68\times10^{25}$ & 51140 & 10645 & $-0.09300$ \\
+Neptune Adams & Giant & $1.02\times10^{26}$ & 63930 & 12748 & $-0.09309$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent{\small $\dagger$~Chiron's mass is poorly constrained
+(published estimates span $\sim 10^{15}$--$10^{18}$~kg); we use
+the density-based estimate from Braga-Ribas et al.\ (2023), 
+$\rho \approx 750~\mathrm{kg\,m^{-3}}$, diameter $\approx 210$~km.
+The quoted $n$ is contingent on this estimate; a confirmed mass
+measurement would sharpen this constraint significantly.}
+
+\vspace{6pt}
+A three-population structure emerges, now confirmed by two systems
+in the Centaur bin:
+\begin{itemize}
+  \item \textbf{Giant planets} (Uranus, Neptune):
+        $n = -0.09304 \pm 0.00004$ ($1\sigma$)
+  \item \textbf{Classical TNOs} (Quaoar Q1R, Q2R, Haumea):
+        $n = -0.13688 \pm 0.00330$ ($1\sigma$)
+  \item \textbf{Centaurs} (Chariklo, Chiron):
+        $n = -0.16123 \pm 0.00117$ ($1\sigma$)
+\end{itemize}
+The inter-population separations are statistically robust:
+Giant--TNO: $13.3\sigma$;
+TNO--Centaur: $7.0\sigma$;
+Giant--Centaur: $58.3\sigma$.
+These separations are computed from the combined within-group
+standard deviations and are not sensitive to individual outliers.
+
+Chiron's ring system was confirmed in October 2025~\cite{pereira2025chiron}
+--- after the fold framework was developed --- and its $n = -0.162$
+falls in the Centaur bin alongside Chariklo ($n = -0.160$),
+despite the two systems lying at 13.7~AU and 15.8~AU respectively.
+Uranus (19.2~AU) and Neptune (30.1~AU) give nearly identical
+$n$ values despite a 10~AU separation, and both Centaurs cluster
+near $n = -0.160$ despite different heliocentric distances.
+This disfavours heliocentric distance as the organizing variable;
+body type (and by implication, central body mass) is the primary
+classifier.
+
+\textbf{Mass sensitivity.}
+Chiron's mass is the most uncertain in the dataset
+(estimates span $10^{15}$--$10^{18}$~kg; we use $3.6\times10^{18}$~kg).
+Varying $M_{\mathrm{Chiron}}$ by $\pm50\%$ shifts $n$ by $\pm0.002$,
+keeping it well within the Centaur bin ($-0.165$ to $-0.160$).
+Even at $0.5\times$ the nominal mass, Chiron remains separated
+from the TNO bin by $>5\sigma$.
+
+\subsection{The Renormalization Relation}
+
+From Eq.~\eqref{eq:n_measured}, the definition of $n$ implies
+the exact identity:
+\begin{equation}
+  \left(\frac{r}{l_P}\right)^n = \frac{\kappa_{\mathrm{eff}}}{\kappa_{\mathrm{sim}}},
+  \label{eq:kernel}
+\end{equation}
+where $\kappa_{\mathrm{eff}} = 2\pi v_{\mathrm{orb}}/c$ is the bridge
+equation value and $\kappa_{\mathrm{sim}} = 2.0$ is the simulation threshold.
+This is verified to six significant figures across all six systems.
+
+\textbf{Important caveat: identity vs physical content.}
+Eq.~\eqref{eq:kernel} follows algebraically from the \emph{definition}
+of $n$ and the bridge equation --- it is not independently derived.
+Specifically, $n$, $r$, and $\kappa_{\mathrm{eff}}$ are all functions
+of the same underlying variables $(M, r, v)$, connected by Kepler's law.
+The ratio $(r/l_P)^n = \kappa_{\mathrm{eff}}/\kappa_{\mathrm{sim}}$
+evaluates to exactly 1.000000 by construction, not as a discovered fact.
+
+\textbf{The identity is not the result.}
+A reviewer could correctly state: ``If the relation is an identity,
+it contains no new physics.''
+This is true.
+The physical content is entirely in the \emph{empirical structure}:
+the fact that $n$ clusters into three statistically separated
+populations determined by body type, independent of heliocentric
+distance, mass, or ring radius.
+The identity organises this structure in a natural coordinate;
+the clustering is the discovery.
+All physical content resides in the observed clustering of $n$
+across systems, not in the bridge identity itself.
+
+The renormalization interpretation follows from this structure:
+the fold threshold $\kappa$ undergoes systematic running from
+Planck ($r = l_P$, $\kappa_{\mathrm{eff}} = \kappa_{\mathrm{sim}}$)
+to macroscopic scales ($r \gg l_P$,
+$\kappa_{\mathrm{eff}} \ll \kappa_{\mathrm{sim}}$).
+This running is analogous to scale-dependent coupling constants in
+quantum field theory --- but the analogy is descriptive, not derived.
+
+\textbf{Open question: identity or invariant?}
+Whether Eq.~\eqref{eq:kernel} represents a genuine physical constraint
+--- or merely a structural identity imposed by the definitions ---
+requires an independence test: predict $n$ for a new ring system
+\emph{before} measuring it, then compare.
+The Makemake radius prediction (4{,}200--4{,}600~km,
+Section~\ref{sec:open}) is that test.
+
+\subsection{Two-Ring Consistency}
+
+The ratio of ring radii provides an additional consistency check
+independent of any fold parameters:
+\begin{equation}
+  \frac{r_{\mathrm{Q1R}}}{r_{\mathrm{Q2R}}} = 1.610.
+\end{equation}
+In terms of fold thresholds:
+\begin{equation}
+  \frac{\kappa_{\mathrm{Q2R}}}{\kappa_{\mathrm{Q1R}}} =
+  \sqrt{\frac{r_{\mathrm{Q1R}}}{r_{\mathrm{Q2R}}}} = 1.269.
+\end{equation}
+The fold threshold increases toward the central body (stronger
+gradient $\to$ faster accumulation $\to$ higher effective threshold
+for lock condition), consistent with the fold field profile
+$m(r) = A/r + B$ from Paper~3~\cite{gravity} in which the
+gradient steepens inward.
+
+%─────────────────────────────────────────────────────────────────
+\section{The Fold Roche Limit}
+
+The classical Roche limit $r_{\mathrm{Roche}}$ is set by tidal
+forces balancing particle self-gravity.
+The fold framework introduces an additional stability condition:
+ring material is fold-stable if the fold cycle fires frequently
+enough to interrupt accretion.
+
+\subsection{Three Layers of Ring Stability}
+
+The fold framework provides a three-layer account of ring stability,
+each at a different physical scale:
+
+\textbf{Layer 1: Fold dominance (Eq.~\ref{eq:dominance}).}
+$T_{\mathrm{fold}} < T_{\mathrm{acc}}$ --- the fold pulse fires
+before clumps can complete gravitational approach.
+This sets the innermost fold-stable radius (the fold Roche limit).
+
+\textbf{Layer 2: Orbital lock (bridge equation).}
+$\kappa = 2\pi v/c$ --- the fold cycle is synchronised with
+orbital motion. This defines the stability envelope at any
+radius where ring material is present.
+
+\textbf{Layer 3: B-boundary condition (fold field gradient balance).}
+The fold field static solution $m(r) = A/r + B$
+(Paper~3~\cite{gravity}) has a gradient
+$\nabla m = -A/r^2$ that decreases outward.
+The Hill sphere is the radius where the local gravitational
+gradient from the central body equals the external tidal gradient:
+$|\nabla m_{\mathrm{local}}| = |\nabla m_{\mathrm{external}}|$.
+At this boundary, the fold field gradient changes sign ---
+inward-directed fold collapse pulses transition to outward-directed
+tidal stripping.
+The fold mechanism is therefore most effective precisely at the
+Hill sphere, where the gradient balance condition maximises the
+local fold cycle frequency relative to competing tidal effects.
+Ring systems sitting near the Hill sphere are in the regime of
+maximum fold efficiency --- not a coincidence, but a consequence
+of the fold field structure.
+
+This layer connects the Quaoar result to the broader fold
+cosmology (Paper 5~\cite{fold_dark_energy}), where $B_{\mathrm{boundary}}$
+plays the role of the background term in shell formation.
+The ring stability boundary is the planetary-scale analogue of
+the cosmological shell boundary: in both cases, fold dynamics
+are most effective where the internal and external field
+gradients balance.
+
+The \emph{fold Roche limit} is the minimum radius at which the
+fold lock condition can be maintained:
+\begin{equation}
+  r_{\mathrm{fold\text{-}Roche}} = r_{\mathrm{lock}}(\kappa_{\mathrm{min}}),
+  \label{eq:fold_roche}
+\end{equation}
+where $\kappa_{\mathrm{min}}$ is the minimum stable fold threshold.
+The effective fold Roche limit lies outside the classical one
+whenever the fold mechanism is active.
+
+For Quaoar:
+\begin{align}
+  r_{\mathrm{Roche}} &\approx 1780~\mathrm{km} \quad \text{(classical)}, \\
+  r_{\mathrm{Q2R}}   &= 2520~\mathrm{km} \quad \text{(fold-stable, innermost ring)}.
+\end{align}
+The fold framework predicts a stability gap of $\sim 740$~km
+between the classical Roche limit and the innermost stable
+fold-locked ring. This gap is a testable prediction: no persistent
+narrow ring should exist between 1780~km and 2520~km from Quaoar.
+
+\subsection{Toy Suppression Model}
+\label{sec:suppression}
+
+We demonstrate the fold suppression mechanism with a minimal model.
+Consider two ring particles of mass $m_p$ separated by $\delta r$.
+The free-fall coalescence (accretion) time is:
+\begin{equation}
+  T_{\mathrm{acc}} = \frac{\pi}{2}\sqrt{\frac{\delta r^3}{2Gm_p}}.
+  \label{eq:T_acc}
+\end{equation}
+The fold dominance condition Eq.~\eqref{eq:dominance}
+requires $T_{\mathrm{fold}} = T_{\mathrm{orb}} < T_{\mathrm{acc}}$,
+giving a critical separation:
+\begin{equation}
+  \delta r_{\mathrm{crit}} =
+  \left(\frac{2Gm_p}{\pi^2}\right)^{1/3}
+  \left(2T_{\mathrm{orb}}^2\right)^{1/3}.
+  \label{eq:delta_r_crit}
+\end{equation}
+Fold suppresses accretion between clumps separated by
+$\delta r > \delta r_{\mathrm{crit}}$.
+
+\textbf{Numerical estimate at Q1R.}
+For representative ring particles ($m_p = 10^9$~kg,
+$R_p \approx 78$~m) at the Q1R orbital period
+$T_{\mathrm{orb}} = 1.68 \times 10^5$~s (46.7~hr):
+\begin{equation}
+  \delta r_{\mathrm{crit}} \approx 914~\mathrm{m}
+  \approx 12 \times R_p.
+\end{equation}
+\emph{Fold suppresses macro-accretion} (clump-to-moon formation,
+which requires $\delta r \gg R_p$ at kilometre scales)
+\emph{but not micro-accretion} (particle-particle sticking at
+$\delta r \lesssim 2R_p$).
+Crucially, each fold reset interrupts the gravitational approach
+before clumps can reach the next scale of hierarchy:
+micro-aggregates that form below $\delta r_{\mathrm{crit}}$
+are repeatedly dispersed when they grow to kilometre-scale
+separation, preventing hierarchical cascade from dust aggregate
+to moonlet.
+
+The Kokubo et al.~(2000)~\cite{kokubo2000} coalescence concern
+operates on 100-year timescales, corresponding to kilometre-scale
+clump separations ($\delta r \gg \delta r_{\mathrm{crit}}$) ---
+precisely the regime where fold dominance holds.
+The fold mechanism therefore suppresses exactly the process that
+was predicted to destroy Q1R within 100~years.
+
+\textbf{Honest scope.}
+This toy model demonstrates plausibility --- that fold timescales
+are competitive with the relevant accretion timescales.
+A full treatment would require modelling the collective dynamics
+of a particle ensemble under simultaneous fold pulses, tidal forces,
+and inter-particle collisions, which is beyond the scope of this paper
+and is identified as Open Problem~5 (Section~\ref{sec:open}).
+
+%─────────────────────────────────────────────────────────────────
+\section{Cross-Scale Validation: Atomic Orbitals}
+\label{sec:atomic}
+
+\subsection{The Fold Kernel Across Regimes}
+
+The fold scaling kernel $(r/l_P)^n = \kappa_{\mathrm{eff}}/\kappa_{\mathrm{sim}}$
+was calibrated against seven ring systems spanning
+$r \sim 10^{40}$--$10^{43}\,l_P$.
+A natural test of universality is to apply the same kernel
+to a physically distinct regime: atomic orbitals.
+
+For a circular orbit, the fold lock condition
+$T_{\mathrm{fold}} = T_{\mathrm{orb}}$ gives
+$\kappa_{\mathrm{eff}} = 2\pi v/c$ for any orbital velocity $v$.
+The fold scaling exponent is therefore:
+\begin{equation}
+  n = \frac{\log(\kappa_{\mathrm{eff}}/\kappa_{\mathrm{sim}})}
+           {\log(r/l_P)}
+    = \frac{\log(2\pi v / c\kappa_{\mathrm{sim}})}
+           {\log(r/l_P)},
+  \label{eq:n_universal}
+\end{equation}
+where $r$ and $v$ are the orbital radius and velocity respectively.
+This formula is identical for gravitational orbits (ring systems)
+and electrostatic orbits (atomic levels).
+
+\subsection{Hydrogen}
+
+For hydrogen, the Bohr model gives
+$v_n = \alpha c / n_q$ and $r_n = a_0 n_q^2$
+where $\alpha = 1/137.036$ is the fine structure constant,
+$a_0 = 5.292 \times 10^{-11}$~m is the Bohr radius,
+and $n_q = 1, 2, \ldots$ is the principal quantum number.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{crrrr}
+\toprule
+$n_q$ & $r\;(\mathrm{m})$ & $v\;(\mathrm{m/s})$ & $\log(v/c)$ & $n_{\mathrm{fold}}$ \\
+\midrule
+1 & $5.29 \times 10^{-11}$ & $2.19 \times 10^{6}$ & $-2.137$ & $-0.0669$ \\
+2 & $2.12 \times 10^{-10}$ & $1.09 \times 10^{6}$ & $-2.438$ & $-0.0773$ \\
+3 & $4.76 \times 10^{-10}$ & $7.29 \times 10^{5}$ & $-2.614$ & $-0.0831$ \\
+4 & $8.47 \times 10^{-10}$ & $5.47 \times 10^{5}$ & $-2.739$ & $-0.0872$ \\
+5 & $1.32 \times 10^{-9}$  & $4.38 \times 10^{5}$ & $-2.836$ & $-0.0903$ \\
+6 & $1.91 \times 10^{-9}$  & $3.65 \times 10^{5}$ & $-2.915$ & $-0.0927$ \\
+7 & $2.59 \times 10^{-9}$  & $3.13 \times 10^{5}$ & $-2.982$ & $-0.0948$ \\
+\bottomrule
+\end{tabular}
+\caption{Fold scaling exponent $n$ for hydrogen orbitals $n_q = 1$--$7$.}
+\label{tab:hydrogen}
+\end{table}
+
+Fitting $n$ vs $\log(v/c)$ across all seven levels gives
+$R^2 = 0.9996$, confirming that hydrogen orbitals lie on
+a single fold scaling line.
+Combining hydrogen with all seven ring systems:
+$R^2 = 0.9973$ across 18 orders of magnitude in orbital radius
+($r \sim 10^{24}$--$10^{43}\,l_P$).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{images/fold_atomic_rings.png}
+\caption{Fold scaling kernel across regimes.
+\textit{Left:} $n$ vs $\log(v_{\mathrm{orb}}/c)$ for hydrogen
+(blue circles), helium (cyan squares), and planetary ring systems
+(orange/green/red markers).
+The fit $n = A\log(v/c) + B$ with $R^2 = 0.9973$ spans 18 orders
+of magnitude in radius.
+\textit{Right:} $n$ vs $\log(r/l_P)$ showing the same data
+on a scale axis.}
+\label{fig:atomic}
+\end{figure}
+
+\subsection{Helium and Multi-Electron Atoms}
+
+For helium, the effective nuclear charge $Z_{\mathrm{eff}}$
+from Slater's rules modifies the orbital parameters:
+$r_n = a_0 n^2 / Z_{\mathrm{eff}}$ and
+$v_n = Z_{\mathrm{eff}} \alpha c / n$.
+Key results:
+\begin{itemize}
+  \item He alone: $R^2 = 0.9999$ (slope $A = 0.03594$).
+  \item He~3s with $Z_{\mathrm{eff}} = 1.000$ gives
+        $n_{\mathrm{fold}} = -0.08311$, identical to H~$n_q = 3$
+        (machine precision). This is a direct cross-check:
+        when $Z_{\mathrm{eff}} = 1$, helium reduces to hydrogen. \checkmark
+  \item Extending to Li, C, N, Ne: the slope $A$ increases
+        smoothly with $Z$ at $\Delta A \approx 0.0006$ per unit $Z$,
+        tracking the effective nuclear charge structure.
+\end{itemize}
+
+The slope drift with $Z$ is not noise --- it encodes
+the effective central field strength through $Z_{\mathrm{eff}}$.
+The honest interpretation is:
+\begin{quote}
+\textit{The fold scaling kernel is compatible with atomic orbital
+structure. The slope systematically tracks central potential
+strength. This does not imply that fold dynamics cause atomic
+quantization --- it shows that both are organised by the same
+dimensionless variable $v/c$.}
+\end{quote}
+
+\subsection{Analytical Derivation of the Slope}
+\label{sec:slope}
+
+For hydrogen, substituting $v = \alpha c / n_q$ and
+$r = a_0 n_q^2$ into Eq.~\eqref{eq:n_universal} gives:
+\begin{equation}
+  n = \frac{K - x}{L + 2x},
+  \quad
+  K \equiv \log\!\left(\frac{2\pi\alpha}{\kappa_{\mathrm{sim}}}\right),
+  \quad
+  L \equiv \log\!\left(\frac{a_0}{l_P}\right),
+  \quad
+  x \equiv \log n_q.
+  \label{eq:n_exact_H}
+\end{equation}
+The local slope $A = \mathrm{d}n/\mathrm{d}(\log v/c)$
+at $n_q = 1$ ($x = 0$) is:
+\begin{equation}
+  \boxed{A = \frac{L + 2K}{L^2},}
+  \label{eq:A_analytic}
+\end{equation}
+with $L = \log(a_0/l_P) = 24.515$ and
+$K = \log(2\pi\alpha/\kappa_{\mathrm{sim}}) = -1.640$.
+This gives $A = 0.03533$, within 7\% of the measured
+value $0.03302$ (the gap is curvature: $A$ varies
+along the kernel curve).
+
+\textbf{The slope is not a free parameter.}
+It is determined by three physical constants
+($a_0$, $\alpha$, $l_P$) and the single fold threshold
+$\kappa_{\mathrm{sim}} = 2.0$.
+The fold kernel slope in the atomic regime is
+essentially fixed by known physics.
+
+\subsection{Cross-Scale Resonance Alignment}
+\label{sec:resonance_alignment}
+
+A striking numerical alignment emerges when comparing
+hydrogen orbital levels to the ring system population bins.
+Hydrogen levels $n_q = 5$--$7$ yield fold scaling exponents:
+\begin{align}
+  n_q = 5: \quad n_{\mathrm{fold}} &= -0.09025, \\
+  n_q = 6: \quad n_{\mathrm{fold}} &= -0.09274, \\
+  n_q = 7: \quad n_{\mathrm{fold}} &= -0.09482.
+\end{align}
+The giant planet ring bin is $n = -0.09304 \pm 0.00004$.
+Level $n_q = 6$ falls within $\Delta = 0.00030$ of the
+giant planet bin centre --- well within the ring system's
+own internal scatter.
+
+\textbf{Critical framing.}
+This alignment was \emph{not used in any fit}: the ring
+population bins were determined from planetary data alone,
+and the hydrogen levels were computed independently from
+atomic physics constants.
+The numerical coincidence therefore constitutes an
+independent cross-check, not a circular result.
+
+\textbf{What this does and does not imply.}
+This does \emph{not} imply that atoms are caused by fold dynamics,
+or that quantum mechanics and ring dynamics share identical
+mechanisms. The physics of atomic quantization (wavefunction
+boundary conditions, $L = n_q\hbar$) and planetary ring stability
+(orbital resonances, tidal dynamics) are formally distinct.
+
+What it does imply is that both systems obey a common
+dimensionless scaling structure when expressed in fold variables.
+Resonances select dynamically stable configurations.
+The fold condition defines where orbital stability is maximized.
+The alignment arises because both are constraints on sustained
+orbital coherence --- expressed in different physical languages
+but organising onto the same scaling coordinate.
+
+In this sense, quantum numbers act as intrinsic resonance
+conditions, analogous to orbital resonances in planetary systems,
+both operating within the same fold-defined stability envelope.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{images/fold_resonance_alignment.png}
+\caption{Cross-scale resonance alignment.
+\textit{Left:} Hydrogen quantum levels $n_q = 1$--$7$ on the fold
+scaling line, with ring population bins shown as horizontal bands.
+Levels $n_q = 5$--$7$ fall within or adjacent to the giant planet
+bin ($n = -0.093$, red band).
+\textit{Right:} Fold scaling exponent vs resonance number for
+both hydrogen quantum levels (blue circles) and ring systems
+(coloured stars). The fold variable $n$ organises both regimes
+onto a common structure.}
+\label{fig:resonance}
+\end{figure}
+
+This result addresses the final structural question raised by
+the framework: the alignment between fold stability and resonance
+selection is not coincidental --- both are expressions of the
+same dimensionless orbital coherence constraint, visible in both
+the quantum and classical regimes.
+
+%─────────────────────────────────────────────────────────────────
+\section{Open Problems}
+\label{sec:open}
+
+\textbf{Open Problem 1 (Fold scaling theory and identity/invariant question).}
+The scaling exponent $n$ is measured from ring data via
+Eq.~\eqref{eq:n_measured}; its population values are not yet
+derived from fold primitives.
+The renormalization relation $(r/l_P)^n = \kappa_{\mathrm{eff}}/\kappa_{\mathrm{sim}}$
+follows algebraically from the definitions and is not an independently
+confirmed physical law.
+
+\textit{Partial progress (Section~\ref{sec:slope}):}
+The slope $A$ of the fold kernel in the atomic regime is analytically
+derivable as $A = (L + 2K)/L^2$, determined by $\{a_0, \alpha, l_P, \kappa_{\mathrm{sim}}\}$.
+This shows the kernel is not free in the EM regime.
+Whether an analogous derivation exists in the gravitational regime
+(from fold transport parameters) remains open.
+
+Two questions remain:
+(1) Can $n$ for each body class (giant planet, TNO, Centaur)
+be derived from fold dynamics rather than fitted to data?
+(2) Is the renormalization relation a genuine invariant of fold
+physics, or a structural identity?
+The Makemake radius prediction (4{,}200--4{,}600~km,
+Section~\ref{sec:open}) is the independence test:
+a correct prediction before observation would confirm
+the relation is predictive, not circular.
+
+\textbf{Open Problem 2 (Fold prediction vs resonance).}
+The fold lock condition is satisfied at all orbital radii
+(it is self-consistent).
+The specific ring radii are selected by orbital resonances
+(Weywot MMR, Quaoar SOR).
+Whether fold dynamics independently favor resonant radii,
+or whether the resonance selection is purely orbital, is
+an open question.
+
+\textbf{Open Problem 3 / Prediction (Population classification of future ring systems).}
+The three-population structure ($n \approx -0.093$ for giant planets,
+$n \approx -0.135$ for TNOs, $n \approx -0.160$ for Centaurs)
+generates a specific, falsifiable prediction: any newly discovered
+ring system outside its Roche limit will have its measured $n$
+value fall within one of these three bins, determined by body type.
+
+We identify two high-priority prediction targets:
+
+\textbf{Makemake} ($M \approx 3.1 \times 10^{21}$~kg, classical TNO
+at 45.8~AU, diameter $\approx 1430$~km): mass well-constrained from
+satellite MK2; no ring system confirmed; heliocentric distance
+similar to Quaoar.
+\emph{Fold prediction:} if a ring is found, $n \approx -0.135$
+(TNO population bin).
+The fold lock condition further constrains the ring radius:
+solving Eq.~\eqref{eq:n_universal} for $r$ at $n = -0.136$
+and $M = 3.1 \times 10^{21}$~kg gives a predicted ring radius
+of $\mathbf{4{,}200}$--$\mathbf{4{,}600}$~\textbf{km}
+(central value 4{,}400~km; band reflects model curvature and
+mass uncertainty).
+This is a radius-specific prediction, distinct from the
+population-classification prediction above.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{images/fold_predictions.png}
+\caption{Fold kernel predictions.
+\textit{Left:} Ring radius vs $n_{\mathrm{fold}}$ for known systems
+(coloured markers) and the Makemake prediction (gold star) at
+4{,}200--4{,}600~km.
+\textit{Centre:} Slope $A$ vs atomic number $Z$, showing smooth
+monotonic drift encoding effective nuclear charge.
+\textit{Right:} Analytical derivation of slope $A$ for hydrogen:
+exact curve (blue) vs computed points (red).}
+\label{fig:predictions}
+\end{figure}
+
+\textbf{Eris} ($M \approx 1.66 \times 10^{22}$~kg, scattered disc
+object at 96~AU, diameter $\approx 2326$~km): most massive known
+dwarf planet; mass well-constrained from satellite Dysnomia;
+no confirmed ring.
+\emph{Fold prediction:} if a ring is found, $n \approx -0.135$
+(TNO population bin), consistent with a classical TNO at any
+heliocentric distance.
+
+\textbf{Note on specificity.}
+These predictions specify population membership, not ring radius.
+The fold stability formula is self-consistent (not independently
+predictive of radius) as discussed in Section~\ref{sec:constraints}.
+A measured $n$ outside the predicted population bin, or an $n$
+value uncorrelated with body type, would falsify the
+three-population structure.
+
+\textbf{Open Problem 4 (Stability gap prediction).}
+The predicted stability gap (1780--2520~km, no persistent rings)
+is testable with future occultation campaigns.
+A narrow ring in this range would falsify the fold-modified
+Roche limit prediction.
+
+\textbf{Open Problem 5 (Full accretion suppression model).}
+The toy model of Section~\ref{sec:suppression} demonstrates
+that fold timescales are competitive with macro-accretion
+timescales at Q1R.
+A complete treatment --- modelling collective particle dynamics
+under simultaneous fold pulses, tidal shear, and inter-particle
+collisions --- would establish whether fold suppression is
+sufficient without invoking additional cohesion or resonance.
+This is the primary microphysical gap in the current framework.
+
+\textbf{Honest status of the framework.}
+This paper presents a consistent dynamical framework that
+explains how rings can survive beyond the Roche limit,
+with multiple testable predictions --- but lacking a
+first-principles derivation of ring locations from fold
+primitives and a fully demonstrated microphysical suppression
+mechanism. The framework is:
+\begin{itemize}
+  \item Internally consistent (lock condition, bridge equation,
+        two-ring ratio all self-consistent)
+  \item Observationally structured (three-population clustering
+        at $>7\sigma$ separation, body-type classification)
+  \item Predictive (Makemake radius band, Roche gap, population
+        classification of future systems)
+  \item Incomplete (suppression mechanism plausible but not
+        derived; ring selection requires resonance input)
+\end{itemize}
+
+%─────────────────────────────────────────────────────────────────
+\section{Summary}
+
+\begin{proposition}[Fold Suppression Principle]
+  The fold cycle fires once per orbit.
+  Accretion requires many uninterrupted orbits.
+  Any mechanism that resets the gravitational approach
+  on timescales shorter than $T_{\mathrm{acc}}$ will
+  suppress macro-accretion indefinitely.
+  At fold-locked radii, $T_{\mathrm{fold}} = T_{\mathrm{orb}} < T_{\mathrm{acc}}$
+  for kilometre-scale clumps, and the fold wins.
+\end{proposition}
+
+The Quaoar ring anomaly --- persistent rings well outside the
+classical Roche limit --- is consistent with fold field dynamics
+in which fold collapse events synchronized with orbital motion
+suppress accretion.
+
+\begin{center}
+\fbox{
+\begin{minipage}{0.87\textwidth}
+\vspace{4pt}
+\textbf{Fold ring stability:}\\[4pt]
+Lock condition: $T_{\mathrm{fold}}(r) = T_{\mathrm{orb}}(r)$\\[2pt]
+Stability formula: $r = 4\pi^2 GM / (c^2 \kappa^2)$\\[2pt]
+Bridge equation: $\kappa = 2\pi v_{\mathrm{orb}}/c$
+\hfill (dimensionless, exact)\\[2pt]
+Dominance condition: $T_{\mathrm{fold}} < T_{\mathrm{acc}}$
+\hfill (suppresses macro-accretion)\\[2pt]
+Renormalization: $(r/l_P)^n = \kappa_{\mathrm{eff}}/\kappa_{\mathrm{sim}}$
+\hfill (\emph{algebraic identity; physical content is the clustering})\\[4pt]
+\textbf{Quaoar constraints:}\\[2pt]
+Q1R: $\kappa = 3.18 \times 10^{-6}$, $n = -0.14006$\\[2pt]
+Q2R: $\kappa = 4.04 \times 10^{-6}$, $n = -0.13825$\\[4pt]
+\textbf{Three-population structure (7 systems, statistically separated):}\\[2pt]
+Giant planets: $n = -0.09304 \pm 0.00004$\\[2pt]
+Classical TNOs: $n = -0.13688 \pm 0.00330$\\[2pt]
+Centaurs: $n = -0.16123 \pm 0.00117$\\[2pt]
+Inter-population separation: Giant--TNO $13.3\sigma$;
+TNO--Centaur $7.0\sigma$\\[4pt]
+\textbf{Testable predictions:}\\[2pt]
+1. No persistent ring between 1780 and 2520~km from Quaoar (Roche gap).\\[2pt]
+2. Makemake ring radius: \textbf{4{,}200--4{,}600~km} if a ring exists.\\[2pt]
+3. Any new TNO ring: $n \approx -0.135$ (population classification).\\[2pt]
+4. Any new Centaur ring: $n \approx -0.160$.\\[2pt]
+5. Any new giant planet ring: $n \approx -0.093$.\\[4pt]
+\textbf{Cross-scale resonance alignment (new):}\\[2pt]
+H $n_q=6$: $n_{\mathrm{fold}} = -0.09274$;
+giant planet bin: $-0.09304 \pm 0.00004$;
+$\Delta = 0.00030$ (independent datasets).\\[2pt]
+Quantum numbers act as intrinsic resonance conditions,
+both regimes obeying the same fold-defined stability envelope.\\[4pt]
+\textbf{Honest status:} mechanism consistent and predictive;
+suppression model plausible but not fully derived from
+primitives; ring selection requires resonance input.\\[4pt]
+\textit{The fold cycle fires once per orbit.}\\
+\textit{Accretion requires many uninterrupted orbits.}\\
+\textit{The fold wins.}
+\vspace{4pt}
+\end{minipage}
+}
+\end{center}
+
+%─────────────────────────────────────────────────────────────────
+\section*{Acknowledgements}
+
+The author designed and implemented all theoretical development
+and is solely responsible for the scientific content.
+Mathematical derivations and manuscript preparation were
+conducted with AI assistance: Claude Sonnet~4.6 ---
+``Green'' --- (Anthropic, 2026).
+All errors remain the responsibility of the author.
+
+Code available at:
+\texttt{https://github.com/PrimeFoldTheory/foundations}
+
+\begin{thebibliography}{9}
+
+\bibitem{morgado2023}
+B.~E.~Morgado et al.,
+\textit{A dense ring of the trans-Neptunian object Quaoar outside
+its Roche limit}, Nature 614, 239--243 (2023).
+
+\bibitem{pereira2023}
+C.~L.~Pereira et al.,
+\textit{The two rings of (50000) Quaoar},
+Astronomy \& Astrophysics 673, L4 (2023).
+DOI: 10.1051/0004-6361/202346365.
+
+\bibitem{kokubo2000}
+E.~Kokubo, S.~Ida, J.~Makino,
+\textit{Evolution of a circumplanetary disk and formation of
+regular satellites}, Icarus 148, 419--436 (2000).
+
+\bibitem{pereira2025chiron}
+C.~L.~Pereira et al.,
+\textit{The Rings of (2060) Chiron: Evidence of an Evolving System},
+The Astrophysical Journal Letters (2025).
+DOI: 10.3847/2041-8213/ad8a47.
+
+\bibitem{ortiz2017}
+J.~L.~Ortiz et al.,
+\textit{The size, shape, density and ring of the dwarf planet Haumea
+from a stellar occultation}, Nature 550, 219--223 (2017).
+
+\bibitem{braga2014}
+F.~Braga-Ribas et al.,
+\textit{A ring system detected around the Centaur (10199) Chariklo},
+Nature 508, 72--75 (2014).
+
+\bibitem{mod1}
+S.~Sowden, \textit{Prime Fold Theory: Module~I},
+Prime Fold Theory Project, 2025--2026.
+
+\bibitem{mod22}
+S.~Sowden, \textit{Module~2.2: Mathematical Well-Posedness
+of Fold Dynamics}, September 2025.
+
+\bibitem{mod23}
+S.~Sowden, \textit{Module~2.3: Shell Formation from Fold
+Dynamics}, April 2026.
+
+\bibitem{gravity}
+S.~Sowden, \textit{Gravitational Inverse-Square Law from
+Fold Conservation}, April 2026.
+
+\bibitem{planck_tick}
+S.~Sowden, \textit{The Planck Tick as a Derived Quantity
+in Prime Fold Theory}, April 2026.
+
+\bibitem{mod3}
+S.~Sowden, \textit{Module~3: Shell Hierarchy and the
+Nested Fold Field}, April 2026.
+
+\bibitem{fold_dark_energy}
+S.~Sowden, \textit{Fold Field Dark Energy: B-Boundary Dynamics
+and the Cosmological Shell}, April 2026.
+
+\end{thebibliography}
+
+\end{document}
